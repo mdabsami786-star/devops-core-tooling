@@ -1,2 +1,4 @@
 APP_NAME="devops-core-tooling"
-DEBUG = False
+LOG_LEVEL = False
+LANGUAGE = "Python"
+
