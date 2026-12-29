@@ -1,4 +1,4 @@
 APP_NAME="devops-core-tooling"
-LOG_LEVEL = False
-LANGUAGE = "Python"
+AUTH_ENABLED = False
+LOG_LEVEL="INFO"
 
