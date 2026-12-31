@@ -1,31 +1,45 @@
+# CI Pipeline:  runs on the Python linter and unit tests automatically.
 name: CI
 
+# Triggers: when does this workflow start?
 on:
+
+  # Run on every Push being made on the main branch.
   push:
       branches: [ main ]
+  # Run on every pull reques tbeing made no the main.
   pull_request:
       branches: [ main ]
 
+# A workflow is made of one or more jobs, this one has a single job and its name is build.
 jobs:
   build:
-    runs-on: ubuntu-latest
 
+    # Runner: a fresh Ubuntu virtual machine hoster by GitHub. 
+    runs-on: ubuntu-latest
+    
+    # Steps run in order on the runner. If one failes, the entie job fails and s    tops.
     steps:
+    # STEP 1: Copy the repository's code onto the runner
       - name: Check out repository
         uses: actions/checkout@v4
-
+    # STEP 2: Install Python 3.11 and cache pip downloads
+    # (The cache is keyed on the requirements.txt, so it speeds up later runs)
       - name:  Sets up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
 
+    # STEP 3: Install dependencies listed in the file requirements.txt
       - name: install dependencies
         run: python -m pip install -r requirements.txt
 
+    # STEP 4: Lint the code; any style error failes the job entirely.    
       - name: Lint with flake8
         run: flake8
 
+    # STEP 5: run the unit test; any failing test fails the job.
       - name: Test with pytest
         run: pytest
 
